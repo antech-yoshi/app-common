@@ -19,6 +19,14 @@ final class SyncLogicTests: XCTestCase {
         XCTAssertEqual(decide(local: a, remote: nil, base: a), .upload)
     }
 
+    /// 新しい Mac で iCloud のファイルが届く前に起動しても、初めのままの設定は書かない（ほかの Mac の設定を上書きしない）
+    func testNothingInICloudAndPristineWaits() {
+        XCTAssertEqual(decide(local: a, remote: nil, base: nil, pristine: true), .wait)
+        XCTAssertEqual(decide(local: a, remote: nil, base: a, pristine: true), .wait)
+        // 届いたら、聞かずに入れる
+        XCTAssertEqual(decide(local: a, remote: b, base: nil, pristine: true), .download)
+    }
+
     func testSameIsNothing() {
         XCTAssertEqual(decide(local: a, remote: a, base: nil), .none)
         XCTAssertEqual(decide(local: a, remote: a, base: b), .none)
