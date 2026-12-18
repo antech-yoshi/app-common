@@ -15,6 +15,13 @@
 | まっくら | `makkura` | マウスを動かしたら元に戻す | ログイン時に開く |
 | おとわけ | `otowake` | アプリごとの音量と消音 | ログイン時に開く |
 | Mission Control Extras | `mission-control-extras` | ショートカットごとのオン/オフ・ウインドウの下にアプリのアイコンを表示 | ログイン時に開く・メニュー項目を非表示 |
+| Utsushi | `utsushi` | （アップデートだけ使う。設定の同期は Utsushi 自身の仕組み） | — |
+
+Utsushi は、ほかのアプリと少し違います。
+
+- 設定の同期は、ここの `SettingsSync` ではなく、Utsushi 自身の仕組み（iCloud Drive の `Utsushi/settings.json`）を使う。メニューに足すのは「アップデートを確認…」だけ
+- XcodeGen と xcodebuild で組み立てる。ここの部品は `project.yml` の静的ライブラリの target（`AppCommon`、`Sources/AppCommon`）にして、アプリから `import AppCommon` する
+- 版の番号などは `app_stamp_info` で書き換えず、`scripts/app-version.sh` の値を xcodebuild に渡して Info.plist に入れる（組み立てたあとに書き換えると、署名し直しが要るため）
 
 どこでもワーク（`docodemowork`）の Mac 版は、先に作った別の仕組み（トークンにも対応）で更新しています。ここの部品は使っていません。
 
